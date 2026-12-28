@@ -585,11 +585,13 @@ describe('OutgoingWebSocket', () => {
         'sec-websocket-key': 'some-key-123',
         'sec-websocket-version': 'some-version-1.0.0',
         upgrade: 'false',
+        origin: 'http://some-driver-client.example.com',
         notdisallowed: 'should remain',
       };
       outgoingWs.setHeaders(headers);
       expect(outgoingWs.headers).to.be.an.instanceof(Object);
       expect(outgoingWs.headers['notdisallowed']).to.equal('should remain');
+      expect(outgoingWs.headers['origin']).to.be.undefined;
     });
   });
 });
